@@ -4,7 +4,20 @@
 
 package frc.robot.SubSystems.Shooter;
 
+import frc.robot.Robot;
+import frc.robot.SubSystems.Shooter.IOs.ShooterIO;
+import frc.robot.SubSystems.Shooter.IOs.ShooterIOReal;
+import frc.robot.SubSystems.Shooter.IOs.ShooterIOSim;
+
 /** Add your docs here. */
 public class ShooterConstants {
     public static final double GEAR = 1;
+
+     public static final ShooterIO getShooterIO() {
+        if (Robot.isReal()) {
+            return new ShooterIOReal();
+        } else {
+            return new ShooterIOSim();
+        }
+}
 }
